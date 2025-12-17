@@ -1,35 +1,35 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     
-    // Εισαγωγή: Αρχικοποίηση Μενού
+    // Introduction: Mobile Menu Initialization
     if (typeof initializeMobileMenu === 'function') {
         initializeMobileMenu();
     }
 
-    // 1. Λογική για την Αρχική Σελίδα (index.html)
+    // 1. Logic for the Home Page (index.html)
     if (document.body.id === 'home-page') {
         loadHomePageContent();
     }
     
-    // 2. Λογική για τη Σελίδα Εγγραφής (register.html)
+    // 2. Logic for the Registration Page (register.html)
     const registrationForm = document.getElementById('registration-form');
     if (registrationForm) {
-        // Υποθέτουμε ότι το handleRegistrationSubmit είναι διαθέσιμο από το register-form.js
+        // Assuming handleRegistrationSubmit is available from register-form.js
         registrationForm.addEventListener('submit', handleRegistrationSubmit);
     }
     
-    // 3. Λογική για τη Σελίδα Μαθημάτων (courses.html) - Εφαρμογή Φίλτρων
+    // 3. Logic for the Courses Page (courses.html) - Applying Filters
     const coursesPage = document.getElementById('courses-page');
     if (coursesPage) {
         loadCoursesPage();
     }
     const currentPath = window.location.pathname;
     if (currentPath.includes('books.html')) {
-        loadBooksPage(); // Νέα κλήση
+        loadBooksPage(); // New call
     }
 
     if (currentPath.includes('content-details.html')) {
-        loadContentDetailsPage(); // Νέα κλήση
+        loadContentDetailsPage(); // New call
     }
 });
 
@@ -42,10 +42,10 @@ function createMediaCard(item) {
         <p class="category">${item.category.toUpperCase()} | ${item.type.toUpperCase()}</p>
         <p>${item.description.substring(0, 80)}...</p>
         <div class="meta">
-            <span>Αξιολόγηση: ${item.rating} ⭐</span>
-            <span>Συγγραφέας/Κανάλι: ${item.author}</span>
+            <span>Rating: ${item.rating} ⭐</span>
+            <span>Author/Channel: ${item.author}</span>
         </div>
-        <button onclick="showContentDetailsModal('${item.id}')" class="button-primary small">Λεπτομέρειες</button>
+        <button onclick="showContentDetailsModal('${item.id}')" class="button-primary small">Details</button>
     `;
     return article;
 }
@@ -58,24 +58,24 @@ function createCourseCard(course) {
         <p class="category">${course.category.toUpperCase()}</p>
         <p>${course.description.substring(0, 80)}...</p>
         <div class="meta">
-            <span>Επίπεδο: ${course.level} (${course.difficulty}/3)</span>
-            <span>Διάρκεια: ${course.duration}</span>
+            <span>Level: ${course.level} (${course.difficulty}/3)</span>
+            <span>Duration: ${course.duration}</span>
         </div>
-        <a href="course-details.html?id=${course.id}" class="button-primary small">Λεπτομέρειες</a>
+        <a href="course-details.html?id=${course.id}" class="button-primary small">Details</a>
     `;
     return article;
 }
 
-// Χρησιμοποιείται στην index.html
+// Used in index.html
 function loadHomePageContent() {
     const categoryList = document.querySelector('#categories .category-grid');
     const featuredList = document.getElementById('featured-items-list');
     
-    // Φόρτωση Κατηγοριών (ίδια λογική)
-    categories.forEach(cat => { /* ... (λογική φόρτωσης κατηγοριών) ... */ });
+    // Loading Categories (same logic)
+    categories.forEach(cat => { /* ... (category loading logic) ... */ });
 
-    // Δυναμική Φόρτωση Προτεινόμενου Περιεχομένου (Μαθήματα & Βιβλία)
-    // Παράδειγμα: 2 Μαθήματα + 2 Βιβλία
+    // Dynamic Loading of Featured Content (Courses & Books)
+    // Example: 2 Courses + 2 Books
     const featuredCourses = coursesData.slice(0, 2);
     const featuredBooks = booksData.slice(0, 2);
 
@@ -87,18 +87,18 @@ function loadHomePageContent() {
     });
 }
 
-// ... (Οι συναρτήσεις createCourseCard, loadHomePageContent παραμένουν ως έχουν) ...
+// ... (Functions createCourseCard, loadHomePageContent remain the same) ...
 function loadBooksPage() {
     const categoryFilter = document.getElementById('books-category-filter');
     const typeFilter = document.getElementById('media-type-filter');
     const mediaContainer = document.getElementById('media-listing');
 
     if (!mediaContainer) {
-        console.error("ΣΦΑΛΜΑ: Δεν βρέθηκε το 'media-listing' container. Ελέγξτε το ID στη books.html.");
+        console.error("ERROR: 'media-listing' container not found. Check the ID in books.html.");
         return;
     }
 
-    // [Λογική για Γέμισμα Κατηγοριών]...
+    // [Logic for Populating Categories]...
 
     const applyBooksFilters = () => {
         const catFilter = categoryFilter ? categoryFilter.value : 'all';
@@ -109,7 +109,7 @@ function loadBooksPage() {
     if (categoryFilter) categoryFilter.addEventListener('change', applyBooksFilters);
     if (typeFilter) typeFilter.addEventListener('change', applyBooksFilters);
 
-    // Αρχική φόρτωση όλων των βιβλίων
+    // Initial load of all books
     renderMedia('all', 'all', mediaContainer); 
 }
 
@@ -136,7 +136,7 @@ function renderMedia(categoryFilter, typeFilter, container) {
         filteredList = filteredList.filter(item => item.type === typeFilter);
     }
     if (filteredList.length === 0) {
-         container.innerHTML = '<p class="no-results">Δεν βρέθηκαν βιβλία/βίντεο με τα επιλεγμένα κριτήρια.</p>';
+         container.innerHTML = '<p class="no-results">No books/videos found for the selected criteria.</p>';
          return;
     }
 
@@ -145,49 +145,49 @@ function renderMedia(categoryFilter, typeFilter, container) {
     });
 }
 
-// ΝΕΑ ΣΥΝΑΡΤΗΣΗ: Φόρτωση Σελίδας Λεπτομερειών
+// NEW FUNCTION: Content Details Page Loading
 function loadContentDetailsPage() {
-    // 1. Λήψη του ID από το URL: ?id=c1
+    // 1. Get ID from URL: ?id=c1
     const urlParams = new URLSearchParams(window.location.search);
     const contentId = urlParams.get('id');
 
     if (!contentId) {
-        document.getElementById('details-page').innerHTML = '<h2>Σφάλμα: Δεν βρέθηκε αναγνωριστικό περιεχομένου.</h2>';
+        document.getElementById('details-page').innerHTML = '<h2>Error: Content ID not found.</h2>';
         return;
     }
 
-    // 2. Εύρεση περιεχομένου (αναζήτηση σε Μαθήματα και Βιβλία/Βίντεο)
+    // 2. Find content (search in both Courses and Books/Videos)
     const item = allContent.find(i => i.id === contentId);
 
     if (!item) {
-        document.getElementById('details-page').innerHTML = `<h2>Σφάλμα: Το περιεχόμενο με ID ${contentId} δεν βρέθηκε.</h2>`;
+        document.getElementById('details-page').innerHTML = `<h2>Error: Content with ID ${contentId} not found.</h2>`;
         return;
     }
 
-    // 3. Γέμισμα της σελίδας
+    // 3. Populate the page
     document.getElementById('content-hero').innerHTML = `
         <img src="assets/img/thumbnails/${item.image}" alt="${item.title}" style="max-width: 300px; float: right; margin-left: 20px;">
         <h1>${item.title}</h1>
-        <p class="category">${item.category.toUpperCase()} | ${item.type ? item.type.toUpperCase() : 'ΜΑΘΗΜΑ'}</p>
+        <p class="category">${item.category.toUpperCase()} | ${item.type ? item.type.toUpperCase() : 'COURSE'}</p>
         <p>${item.description}</p>
-        <a href="#" class="button-primary">Έναρξη / Μελέτη</a>
+        <a href="#" class="button-primary">Start / Study</a>
     `;
 
     document.getElementById('info-box').innerHTML = `
-        <h3>Στοιχεία</h3>
-        <p><strong>Τύπος:</strong> ${item.type || 'Μάθημα'}</p>
-        <p><strong>Κατηγορία:</strong> ${item.category}</p>
-        ${item.author ? `<p><strong>Συγγραφέας:</strong> ${item.author}</p>` : ''}
-        ${item.duration ? `<p><strong>Διάρκεια:</strong> ${item.duration}</p>` : ''}
-        ${item.level ? `<p><strong>Επίπεδο:</strong> ${item.level}</p>` : ''}
-        <p><strong>Αξιολόγηση:</strong> ${item.rating || 'N/A'}</p>
+        <h3>Details</h3>
+        <p><strong>Type:</strong> ${item.type || 'Course'}</p>
+        <p><strong>Category:</strong> ${item.category}</p>
+        ${item.author ? `<p><strong>Author:</strong> ${item.author}</p>` : ''}
+        ${item.duration ? `<p><strong>Duration:</strong> ${item.duration}</p>` : ''}
+        ${item.level ? `<p><strong>Level:</strong> ${item.level}</p>` : ''}
+        <p><strong>Rating:</strong> ${item.rating || 'N/A'}</p>
     `;
     
-    // Προσθήκη επιπλέον κειμένου περιγραφής (για ρεαλισμό)
+    // Add extra descriptive text (for realism)
     document.getElementById('main-description').innerHTML = `
-        <h3>Αναλυτική Περιγραφή</h3>
-        <p>Αυτό το περιεχόμενο εμβαθύνει στις έννοιες του ${item.title} και είναι ιδανικό για όσους αναζητούν γνώσεις στο ${item.category}.</p>
-        <p>Θα καλύψετε όλα τα βασικά και προχωρημένα θέματα, με πρακτικές ασκήσεις (μόνο αν είναι μάθημα).</p>
+        <h3>Detailed Description</h3>
+        <p>This content dives deep into the concepts of ${item.title} and is ideal for those seeking knowledge on the topic.</p>
+        <p>You will cover all the basic and advanced topics, with practical exercises (only if it's a course).</p>
     `;
 }
 function loadCoursesPage() {
@@ -195,10 +195,10 @@ function loadCoursesPage() {
     const coursesContainer = document.getElementById('courses-listing');
     const levelFilterSelect = document.getElementById('level-filter');
     
-    // 1. Γέμισμα των φίλτρων (Κατηγορίες)
+    // 1. Populate Filters (Categories)
     if (filterSelect) {
-        // Καθαρίζουμε και προσθέτουμε την επιλογή "Όλες"
-        filterSelect.innerHTML = '<option value="all">Όλες οι Κατηγορίες</option>'; 
+        // Clear and Add "All" option
+        filterSelect.innerHTML = '<option value="all">All Categories</option>'; 
         categories.forEach(cat => {
             const option = document.createElement('option');
             option.value = cat.name.toLowerCase();
@@ -207,16 +207,16 @@ function loadCoursesPage() {
         });
     }
 
-    // 2. Γέμισμα των φίλτρων (Επίπεδο)
-    const levels = ['αρχάριο', 'μεσαίο', 'προχωρημένο'];
+    // 2. Populate Filters (Level)
+    const levels = ['beginner', 'intermediate', 'advanced'];
     if (levelFilterSelect) {
-        levelFilterSelect.innerHTML = '<option value="all">Όλα τα Επίπεδα</option>';
+        levelFilterSelect.innerHTML = '<option value="all">All Levels</option>';
         levels.forEach(level => {
              levelFilterSelect.innerHTML += `<option value="${level}">${level.charAt(0).toUpperCase() + level.slice(1)}</option>`;
         });
     }
 
-    // 3. Σύνδεση Event Listeners για Φιλτράρισμα
+    // 3. Connect Event Listeners for Filtering
     const applyFilters = () => {
         const selectedCategory = filterSelect ? filterSelect.value : 'all';
         const selectedLevel = levelFilterSelect ? levelFilterSelect.value : 'all';
@@ -230,27 +230,27 @@ function loadCoursesPage() {
         levelFilterSelect.addEventListener('change', applyFilters);
     }
     
-    // 4. Αρχική φόρτωση όλων των μαθημάτων
+    // 4. Initial load of all courses
     renderCourses('all', 'all', coursesContainer);
 }
 
 
 function renderCourses(categoryFilter, levelFilter, container) {
-    container.innerHTML = ''; // Καθαρισμός λίστας
+    container.innerHTML = ''; // Clear list
     let filteredList = coursesData;
 
-    // Φιλτράρισμα ανά Κατηγορία
+    // Filter by Category
     if (categoryFilter !== 'all') {
         filteredList = filteredList.filter(course => course.category === categoryFilter);
     }
     
-    // Φιλτράρισμα ανά Επίπεδο
+    // Filter by Level
     if (levelFilter !== 'all') {
         filteredList = filteredList.filter(course => course.level === levelFilter);
     }
 
     if (filteredList.length === 0) {
-        container.innerHTML = '<p class="no-results">Δεν βρέθηκαν μαθήματα με τα επιλεγμένα κριτήρια.</p>';
+        container.innerHTML = '<p class="no-results">No courses found for the selected criteria.</p>';
         return;
     }
 
