@@ -1,0 +1,57 @@
+
+
+/* MOBILE FIRST */
+.course-grid, .category-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Μονή στήλη */
+    gap: 20px;
+}
+
+/* TABLET (2 Στήλες) */
+@media screen and (min-width: 600px) {
+    .course-grid, .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* DESKTOP (3 Στήλες + Sidebar) */
+@media screen and (min-width: 1024px) {
+    .courses-layout-container {
+        display: grid;
+        grid-template-columns: 3fr 1fr; /* 3/4 περιεχόμενο, 1/4 sidebar */
+        gap: 30px;
+    }
+    
+    /* Μαθήματα/Βιβλία στην κύρια στήλη (3 στήλες) */
+    #courses-listing, #media-listing {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Sidebar (Φίλτρα) στη δεύτερη στήλη */
+    .filters-sidebar {
+        grid-column: 2 / 3;
+        padding: 20px;
+        background-color: var(--surface-color);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        height: fit-content;
+    }
+}
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:rgba(70, 70, 70, 0.6); /* rgba can also make transparent */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-dialog {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80vw;
+    height: 90vh;
+    position: relative;
+    overflow: hidden;
+}

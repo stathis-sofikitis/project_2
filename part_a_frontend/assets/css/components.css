@@ -1,0 +1,152 @@
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Κουμπιά */
+.button-primary {
+    background-color: var(--secondary-color);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px; 
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+.button-primary:hover {
+    background-color: rgb(160, 11, 78);
+}
+/* Κάρτες Μαθημάτων/Βιβλίων */
+.course-card, .category-card, .feature-card {
+    background-color: var(--surface-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+.course-card:hover {
+    transform: translateY(-5px); /* Εφέ ανύψωσης */
+}
+
+.course-card img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+.open-menu {
+    display: block;
+}   
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.header-container {
+    background-color: var(--primary-color);
+    position:relative;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.menu-toggle-button {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+}
+
+.main-nav {
+    
+    display: none;
+}
+
+.main-nav.open-menu { 
+    position: absolute;
+    top: 100%;              /* appears below header */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color);
+    width: 100%;
+    display: block !important;
+    z-index: 1000;
+}
+
+.main-nav-list {
+    
+    display: block;
+    list-style: none;
+    padding: 0;
+}
+.main-nav-list li a:hover {
+background-color: #575757;
+}
+
+.main-nav-list li.active {
+background-color: #ff9800;
+}
+
+.main-nav-list li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+@media (min-width: 600px) {
+    .menu-toggle-button {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+    }
+    .main-nav-list {
+        display: flex;
+        margin: 0;
+        list-style: none;
+    }
+    
+}
+
+.modal-header {
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    height: 32px;
+    width: auto;
+}
+
+#registration-form fieldset {
+    display: flex;
+    flex-direction: column;   /* stack items vertically */
+    gap: 1rem;                /* spacing between each label+input pair */
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 6px;
+    max-width: 50%;
+    margin: 0 auto;           /* center form horizontally */
+}
+
+@media (min-width: 600px) {
+    .logo img {
+        height: 46px;
+    }
+}
+

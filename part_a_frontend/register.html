@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>E-learning Service | Εγγραφή Χρήστη</title>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body id="register-page">
+       <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+        <img src="assets/img/thumbnails/logo.jpg" alt="E-Learning logo">
+    </a>
+           
+            <button class="menu-toggle-button" aria-expanded="false" aria-controls="main-navigation">
+                ☰
+            </button>
+            <nav id="main-navigation" class="main-nav">
+                <ul class="main-nav-list">
+                    <li><a href="courses.html">Μαθήματα</a></li>
+                    <li><a href="books.html">Βιβλία & Βίντεο</a></li>
+                    <li><a href="about.html">Ποιοι Είμαστε</a></li>
+                    <li class="active"><a href="register.html" class="nav-button">Εγγραφή</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-content">
+        <h2>Εγγραφή Χρήστη</h2>
+        
+        <form id="registration-form">
+            <fieldset>
+                <legend>Στοιχεία Λογαριασμού</legend>
+                
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Πρέπει να είναι έγκυρο email">
+                
+                <label for="password">Κωδικός *</label>
+                <input type="password" id="password" name="password" required minlength="8" title="Τουλάχιστον 8 χαρακτήρες">
+                
+                <label for="confirmPassword">Επιβεβαίωση Κωδικού *</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Προσωπικά Στοιχεία & Προτιμήσεις</legend>
+                
+                <label for="fullName">Ονοματεπώνυμο</label>
+                <input type="text" id="fullName" name="fullName">
+                
+                <label for="birthDate">Ημερομηνία Γέννησης *</label>
+                <input type="date" id="birthDate" name="birthDate" required>
+                
+                <label>Προτιμώμενο Επίπεδο Δυσκολίας:</label>
+                <div>
+                    <input type="radio" id="level-beginner" name="level" value="Αρχάριο" checked>
+                    <label for="level-beginner">Αρχάριο</label>
+                    <input type="radio" id="level-intermediate" name="level" value="Μεσαίο">
+                    <label for="level-intermediate">Μεσαίο</label>
+                </div>
+                
+                <label>Κύρια Ενδιαφέροντα (επιλέξτε τουλάχιστον 2): *</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="int-prog" name="interest" value="Προγραμματισμός"> <label for="int-prog">Προγραμματισμός</label>
+                    <input type="checkbox" id="int-net" name="interest" value="Δίκτυα"> <label for="int-net">Δίκτυα</label>
+                    <input type="checkbox" id="int-sec" name="interest" value="Ασφάλεια"> <label for="int-sec">Ασφάλεια</label>
+                    <input type="checkbox" id="int-db" name="interest" value="Βάσεις Δεδομένων"> <label for="int-db">Βάσεις Δεδομένων</label>
+                </div>
+            </fieldset>
+            
+            <label>
+                <input type="checkbox" id="newsletter" name="newsletter"> Εγγραφή στο newsletter
+            </label>
+            
+            <button type="submit" class="button-primary">Ολοκλήρωση Εγγραφής</button>
+        </form>
+        
+    </main>
+
+    <footer class="site-footer">
+        <p> E-learning Service | <a href="about.html">Ποιοι Είμαστε</a></p>
+    </footer>
+
+    <script src="assets/js/data/courses.js" defer></script>
+    <script src="assets/js/data/books.js" defer></script> 
+    <script src="assets/js/ui/menu.js" defer></script>
+    <script src="assets/js/ui/modal.js" defer></script>
+    <script src="assets/js/forms/register-form.js" defer></script>
+    <script src="assets/js/app.js" defer></script>  
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>e-Learning Service | Ηλεκτρονική Μάθηση</title>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body id="home-page">
+       <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+        <img src="assets/img/thumbnails/logo.jpg" alt="E-Learning logo">
+    </a>
+           
+            <button class="menu-toggle-button" aria-expanded="false" aria-controls="main-navigation">
+                ☰
+            </button>
+            <nav id="main-navigation" class="main-nav">
+                <ul class="main-nav-list">
+                    <li><a href="courses.html">Μαθήματα</a></li>
+                    <li><a href="books.html">Βιβλία & Βίντεο</a></li>
+                    <li><a href="about.html">Ποιοι Είμαστε</a></li>
+                    <li><a href="register.html" class="nav-button">Εγγραφή</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-content">
+        <section id="hero" class="hero-section">
+            <h2>Εκπαίδευση Πληροφορικής για το Μέλλον</h2>
+            <p>Η E-Learning είναι η πλατφόρμα που θα σας οδηγήσει στην κορυφή της τεχνολογίας. Προσφέρουμε εξειδικευμένα μαθήματα στους τομείς του Προγραμματισμού, των Δικτύων, της Ασφάλειας και των Βάσεων Δεδομένων, σχεδιασμένα από επαγγελματίες της αγοράς.</p>
+            <p>Ξεκινήστε την εκμάθηση με ευέλικτο ρυθμό, μελετώντας από τη βιβλιοθήκη μας ή παρακολουθώντας τα κορυφαία μαθήματά μας.</p>
+            <a href="register.html" class="button-primary large">Εγγραφείτε Δωρεάν!</a>
+        </section>
+
+        <section id="platform-offerings" class="content-block">
+            <h3>Τι Προσφέρει η Πλατφόρμα μας</h3>
+            <div class="feature-grid course-grid"> 
+                <article class="feature-card"><h4>Εξειδικευμένο Περιεχόμενο</h4><p>Μαθήματα εστιασμένα σε τεχνολογίες αιχμής όπως React, Python, Cloud (AWS/Azure).</p></article>
+                <article class="feature-card"><h4>Ευέλικτη Μάθηση</h4><p>Μελετήστε όποτε θέλετε, από οποιαδήποτε συσκευή, με πρόσβαση σε βιβλία και βίντεο.</p></article>
+                <article class="feature-card"><h4>Φιλτράρισμα & Αναζήτηση</h4><p>Βρείτε εύκολα το περιεχόμενο που σας ταιριάζει με προηγμένα φίλτρα ανά επίπεδο και κατηγορία.</p></article>
+            </div>
+        </section>
+
+        <section id="categories" class="content-block">
+            <h3>📖 Βασικές Κατηγορίες</h3>
+            <div class="category-grid">
+                </div>
+        </section>
+
+        <section id="featured-content" class="content-block">
+            <h3> Προτεινόμενα Μαθήματα & Βιβλία</h3>
+            <div class="courses-list course-grid" id="featured-items-list">
+                </div>
+            <div class="text-center" style="margin-top: 20px;">
+                <a href="courses.html" class="button-secondary">Δείτε Όλα τα Μαθήματα</a>
+                <a href="books.html" class="button-secondary">Δείτε Βιβλία & Βίντεο</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="site-footer">
+        <p>E-learning Service | <a href="about.html">Ποιοι Είμαστε</a></p>
+    </footer>
+
+    <script src="assets/js/data/courses.js" defer></script>
+    <script src="assets/js/data/books.js" defer></script> 
+    <script src="assets/js/ui/menu.js" defer></script>
+    <script src="assets/js/ui/modal.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</body>
+</html>

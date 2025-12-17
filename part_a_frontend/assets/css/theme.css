@@ -1,0 +1,19 @@
+:root {
+    --primary-color: #3f51b5; /* Μπλε/Μωβ */
+    --secondary-color: #ff4081; /* Έμφαση (Accent) */
+    --background-color: #e8eaf6; /* Πολύ ανοιχτόχρωμο φόντο */
+    --surface-color: #ffffff; /* Λευκό για κάρτες */
+    --text-color: #212121;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --mobile-nav-bg: #303f9f; /* Σκούρο μπλε για mobile menu */
+    --breakpoint-tablet: 600px;
+    --breakpoint-desktop: 1024px;
+}
+
+body {
+    font-family: Arial, sans-serif; 
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+}
