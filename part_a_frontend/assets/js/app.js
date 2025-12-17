@@ -86,7 +86,6 @@ function loadHomePageContent() {
         featuredList.appendChild(createMediaCard(book));
     });
 }
-// assets/js/app.js
 
 // ... (Οι συναρτήσεις createCourseCard, loadHomePageContent παραμένουν ως έχουν) ...
 function loadBooksPage() {
