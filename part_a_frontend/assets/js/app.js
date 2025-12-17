@@ -197,7 +197,10 @@ function loadContentDetailsPage() {
 
     //Populate the page
     document.getElementById('content-hero').innerHTML = `
-        <img src="assets/img/thumbnails/${item.image}" alt="${item.title}" style="max-width: 300px; float: right; margin-left: 20px;">
+        <img src="assets/img/thumbnails/${item.image}" alt="${item.title}" 
+        style="max-width: 300px; 
+        float: right; margin-left: 20px;"
+        onerror="this.onerror=null; this.src='assets/img/thumbnails/default_course.jpg';">
         <h1>${item.title}</h1>
         <p class="category">${item.category.toUpperCase()} | ${item.type ? item.type.toUpperCase() : 'COURSE'}</p>
         <p>${item.description}</p>
