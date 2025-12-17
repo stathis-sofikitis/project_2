@@ -1,101 +1,106 @@
 
 const coursesData = [
-    // ΥΠΑΡΧΟΝΤΑ ΜΑΘΗΜΑΤΑ
     {
         id: 'c1',
-        title: 'Python: Βασικές Αρχές',
-        category: 'προγραμματισμός',
-        level: 'αρχάριο',
+        title: 'Python: Fundamentals',
+        category: 'programming',
+        level: 'beginner',
         duration: '10h',
-        description: 'Εισαγωγή στη σύνταξη και τις βασικές δομές της Python.',
+        description: 'Introduction to Python syntax and basic structures.',
         available: true,
         difficulty: 1,
+        rating: 4.5,
         image: 'python.jpg'
     },
     {
         id: 'c2',
-        title: 'Εισαγωγή στα Δίκτυα (TCP/IP)',
-        category: 'δίκτυα',
-        level: 'μεσαίο',
+        title: 'Introduction to Networking (TCP/IP)',
+        category: 'networks',
+        level: 'intermediate',
         duration: '15h',
-        description: 'Βασικές έννοιες πρωτοκόλλων δικτύου και μοντέλο OSI.',
+        description: 'Basic concepts of network protocols and the OSI model.',
         available: true,
         difficulty: 2,
+        rating: 4.0,
         image: 'networks.jpg'
     },
     {
         id: 'c3',
         title: 'Web Security: XSS & CSRF',
-        category: 'ασφάλεια',
-        level: 'προχωρημένο',
+        category: 'security',
+        level: 'advanced',
         duration: '20h',
-        description: 'Προστασία από κοινές ευπάθειες σε web εφαρμογές.',
+        description: 'Protection against common vulnerabilities in web applications.',
         available: false,
         difficulty: 3,
+        rating: 4.8,
         image: 'security.jpg'
     },
     {
         id: 'c4',
-        title: 'SQL για Data Science',
-        category: 'βάσεις δεδομένων',
-        level: 'μεσαίο',
+        title: 'SQL for Data Science',
+        category: 'databases',
+        level: 'intermediate',
         duration: '12h',
-        description: 'Σύνθετα ερωτήματα και βελτιστοποίηση βάσεων.',
+        description: 'Advanced queries and database optimization.',
         available: true,
         difficulty: 2,
+        rating: 4.3,
         image: 'sql.jpg'
     },
-
-    // ΝΕΑ ΜΑΘΗΜΑΤΑ ΠΛΗΡΟΦΟΡΙΚΗΣ
     {
         id: 'c5',
         title: 'React.js & State Management',
-        category: 'προγραμματισμός',
-        level: 'προχωρημένο',
+        category: 'programming',
+        level: 'advanced',
         duration: '35h',
-        description: 'Ανάπτυξη σύγχρονων Single Page Applications (SPAs) με React και Redux.',
+        description: 'Developing modern Single Page Applications (SPAs) with React and Redux.',
         available: true,
         difficulty: 3,
+        rating: 4.7,
         image: 'react.jpg'
     },
     {
         id: 'c6',
-        title: 'Σχεδιασμός Βάσεων Δεδομένων NoSQL',
-        category: 'βάσεις δεδομένων',
-        level: 'μεσαίο',
+        title: 'NoSQL Database Design',
+        category: 'databases',
+        level: 'intermediate',
         duration: '18h',
-        description: 'Εισαγωγή σε MongoDB και Cassandra, μοντελοποίηση δεδομένων.',
+        description: 'Introduction to MongoDB and Cassandra, data modeling.',
         available: true,
         difficulty: 2,
+        rating: 4.2,
         image: 'mongodb.jpg'
     },
     {
         id: 'c7',
         title: 'Cloud Computing Fundamentals (AWS/Azure)',
-        category: 'δίκτυα', // Το τοποθετούμε στα Δίκτυα/Υποδομές
-        level: 'αρχάριο',
+        category: 'networks', 
+        level: 'beginner',
         duration: '10h',
-        description: 'Βασικές έννοιες Cloud, IaaS, PaaS, Serverless.',
+        description: 'Core cloud concepts: IaaS, PaaS, Serverless.',
         available: true,
         difficulty: 1,
+        rating: 4.4,    
         image: 'cloud.jpg'
     },
     {
         id: 'c8',
         title: 'Ethical Hacking & Penetration Testing',
-        category: 'ασφάλεια',
-        level: 'προχωρημένο',
+        category: 'security',
+        level: 'advanced',
         duration: '40h',
-        description: 'Μέθοδοι δοκιμών διείσδυσης και εργαλεία ασφαλείας.',
+        description: 'Penetration testing methods and security tools.',
         available: true,
         difficulty: 3,
+        rating: 4.9,
         image: 'hacking.jpg'
     }
 ];
 
 const categories = [
-    { id: 'cat1', name: 'Προγραμματισμός', icon: '💻' },
-    { id: 'cat2', name: 'Δίκτυα', icon: '🌐' },
-    { id: 'cat3', name: 'Ασφάλεια', icon: '🔒' },
-    { id: 'cat4', name: 'Βάσεις Δεδομένων', icon: '💾' }
+    { id: 'cat1', name: 'Programming', icon: '💻' },
+    { id: 'cat2', name: 'Networks', icon: '🌐' },
+    { id: 'cat3', name: 'Security', icon: '🔒' },
+    { id: 'cat4', name: 'Databases', icon: '💾' }
 ];

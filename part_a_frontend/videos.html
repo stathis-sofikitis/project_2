@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>E-learning Service | Videos</title> 
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/layout.css"> 
+    <link rel="icon" href="assets/img/thumbnails/logo_small.jpg"> 
+
+</head>
+<body id="videos-page">
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+        <img src="assets/img/thumbnails/logo.jpg" alt="E-Learning logo">
+    </a>
+           
+            <button class="menu-toggle-button" aria-expanded="false" aria-controls="main-navigation">
+                ☰
+            </button>
+            <nav id="main-navigation" class="main-nav">
+                <ul class="main-nav-list">
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li class="active"><a href="videos.html">Videos</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="register.html" class="nav-button">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="videos-page" class="site-content">
+        <h2>Library : Educational Videos</h2>
+        
+        <div class="courses-layout-container">
+            <aside class="filters-sidebar">
+                <h4>Library Filters</h4>
+                
+                <div class="filter-group">
+                    <label for="video-category-filter">Category</label>
+                    <select id="video-category-filter" class="filter-input" data-key="category">
+
+                        </select>
+                </div>
+            </aside>
+
+            <section id="media-listing" class="course-grid">
+                </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>E-learning Service | <a href="about.html">About Us</a></p>
+    </footer>
+
+    <script src="assets/js/data/courses.js" defer></script>
+    <script src="assets/js/data/videos.js" defer></script> 
+    <script src="assets/js/ui/menu.js" defer></script>
+    <script src="assets/js/ui/modal.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</body>
+</html>

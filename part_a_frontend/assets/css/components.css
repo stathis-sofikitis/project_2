@@ -134,6 +134,7 @@ background-color: #ff9800;
 }
 
 #registration-form fieldset {
+    background-color: white;
     display: flex;
     flex-direction: column;/* stack items vertically */
     align-items: center;   

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>E-learning Service | Books & Videos</title> 
+    <title>e-Learning Service | Books </title> 
     <link rel="stylesheet" href="assets/css/theme.css">
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/layout.css"> 
@@ -23,7 +23,8 @@
             <nav id="main-navigation" class="main-nav">
                 <ul class="main-nav-list">
                     <li><a href="courses.html">Courses</a></li>
-                    <li class="active"><a href="books.html">Books & Videos</a></li>
+                    <li class="active"><a href="books.html">Books</a></li>
+                    <li><a href="videos.html">Videos</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="register.html" class="nav-button">Register</a></li>
                 </ul>
@@ -32,25 +33,16 @@
     </header>
 
     <main id="books-page" class="site-content">
-        <h2>Library: Books & Educational Videos</h2>
+        <h2>Library: Books </h2>
         
         <div class="courses-layout-container">
             <aside class="filters-sidebar">
                 <h4>Library Filters</h4>
                 
                 <div class="filter-group">
-                    <label for="media-type-filter">Content Type</label>
-                    <select id="media-type-filter" class="filter-select">
-                        <option value="all">All Types</option>
-                        <option value="βιβλίο">Books</option>
-                        <option value="βίντεο">Videos</option>
-                    </select>
-                </div>
-                
-                <div class="filter-group">
                     <label for="books-category-filter">Category</label>
-                    <select id="books-category-filter" class="filter-select">
-                        <option value="all">All Categories</option>
+                    <select id="books-category-filter" class="filter-input" data-key="category">
+
                         </select>
                 </div>
             </aside>
